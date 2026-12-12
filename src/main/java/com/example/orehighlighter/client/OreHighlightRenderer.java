@@ -2,7 +2,6 @@ package com.example.orehighlighter.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.culling.Frustum;
@@ -42,8 +41,7 @@ public final class OreHighlightRenderer {
             return;
         }
 
-        Camera camera = mc.gameRenderer.getMainCamera();
-        Vec3 cameraPos = camera.getPosition();
+        Vec3 cameraPos = event.getLevelRenderState().cameraRenderState.pos;
 
         PoseStack poseStack = event.getPoseStack();
         if (poseStack == null) {
